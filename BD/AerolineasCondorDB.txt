@@ -1,0 +1,59 @@
+-- Crear la base de datos
+CREATE DATABASE AerolineasCondorDB;
+GO
+
+-- Usar la base de datos
+USE AerolineasCondorDB;
+GO
+
+-- Crear la tabla Vuelos
+CREATE TABLE Vuelos (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    CiudadOrigen VARCHAR(3) NOT NULL,
+    CiudadDestino VARCHAR(3) NOT NULL,
+    Valor NUMERIC(7,2) NOT NULL,
+    HoraSalida DATETIME NOT NULL
+);
+GO
+
+-- Crear la tabla ComprasBoletos
+CREATE TABLE ComprasBoletos (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    FlightId INT NOT NULL,
+    PassengerName NVARCHAR(100) NOT NULL,
+    PurchaseDate DATETIME NOT NULL,
+    CONSTRAINT FK_ComprasBoletos_Vuelos FOREIGN KEY (FlightId) REFERENCES Vuelos(Id)
+);
+GO
+
+-- Insertar datos de prueba en la tabla Vuelos
+INSERT INTO Vuelos (CiudadOrigen, CiudadDestino, Valor, HoraSalida) VALUES
+('MEX', 'GDL', 1500.50, '2025-05-22 08:00:00'),
+('MEX', 'GDL', 1800.75, '2025-05-22 12:00:00'),
+('GDL', 'CUN', 2200.00, '2025-05-22 10:00:00'),
+('CUN', 'MEX', 1700.25, '2025-05-22 14:00:00'),
+('MEX', 'TIJ', 2500.00, '2025-05-22 09:00:00'),
+('TIJ', 'GDL', 1900.50, '2025-05-22 11:00:00');
+GO
+
+INSERT INTO Vuelos (CiudadOrigen, CiudadDestino, Valor, HoraSalida) VALUES
+('UIO', 'GYE', 120.00, '2025-06-01 07:30:00'),
+('GYE', 'UIO', 125.00, '2025-06-01 12:00:00'),
+('UIO', 'CUE', 95.50,  '2025-06-02 09:00:00'),
+('CUE', 'UIO', 100.00, '2025-06-02 16:00:00'),
+('GYE', 'CUE', 110.00, '2025-06-03 08:45:00'),
+('CUE', 'GYE', 112.00, '2025-06-03 15:20:00'),
+('UIO', 'GYE', 130.00, '2025-06-04 06:15:00'),
+('GYE', 'UIO', 128.00, '2025-06-04 18:45:00'),
+('UIO', 'CUE', 90.00,  '2025-06-05 10:30:00'),
+('CUE', 'UIO', 92.00,  '2025-06-05 14:00:00'),
+('GYE', 'CUE', 105.00, '2025-06-06 07:00:00'),
+('CUE', 'GYE', 108.00, '2025-06-06 12:00:00'),
+('UIO', 'GYE', 135.00, '2025-06-07 06:00:00'),
+('GYE', 'UIO', 140.00, '2025-06-07 13:30:00'),
+('CUE', 'UIO', 97.00,  '2025-06-08 09:15:00'),
+('UIO', 'CUE', 98.00,  '2025-06-08 17:00:00'),
+('CUE', 'GYE', 110.00, '2025-06-09 11:45:00'),
+('GYE', 'CUE', 111.00, '2025-06-09 15:30:00'),
+('UIO', 'GYE', 122.00, '2025-06-10 07:50:00'),
+('GYE', 'UIO', 126.00, '2025-06-10 14:40:00');

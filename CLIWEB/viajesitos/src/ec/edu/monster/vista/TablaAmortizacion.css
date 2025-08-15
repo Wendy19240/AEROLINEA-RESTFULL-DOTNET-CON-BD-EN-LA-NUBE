@@ -1,0 +1,404 @@
+/* src/ec/edu/monster/vista/TablaAmortizacion.css */
+
+.tabla-amortizacion-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  backdrop-filter: blur(5px);
+}
+
+.tabla-amortizacion-modal {
+  background: white;
+  border-radius: 15px;
+  max-width: 95%;
+  width: 1200px;
+  max-height: 95vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.tabla-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 15px 15px 0 0;
+}
+
+.tabla-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.tabla-title h2 {
+  margin: 0;
+  font-size: 2rem;
+  background: linear-gradient(45deg, #FFD700, #FFA500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tabla-subtitle {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 1.1rem;
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.tabla-content {
+  padding: 2rem;
+}
+
+.resumen-section {
+  margin-bottom: 2rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border-left: 4px solid #667eea;
+}
+
+.resumen-section h3 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.3rem;
+}
+
+.resumen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.resumen-item {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.resumen-item span {
+  color: #666;
+  font-weight: 500;
+}
+
+.resumen-item strong {
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.tabla-section {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border-left: 4px solid #28a745;
+}
+
+.tabla-section h3 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.3rem;
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.amortizacion-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 0.9rem;
+  min-width: 800px;
+}
+
+.amortizacion-table th {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 1rem 0.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.amortizacion-table td {
+  padding: 0.8rem 0.5rem;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+  transition: background-color 0.2s ease;
+}
+
+.amortizacion-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.amortizacion-table tbody tr.pagada {
+  background-color: #d4edda;
+}
+
+.amortizacion-table tbody tr.pagada:hover {
+  background-color: #c3e6cb;
+}
+
+.cuota-numero {
+  font-weight: 600;
+  color: #667eea;
+  background: #f0f2ff !important;
+}
+
+.monto, .interes, .capital, .cuota-total, .saldo-final {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+}
+
+.interes {
+  color: #dc3545;
+}
+
+.capital {
+  color: #28a745;
+}
+
+.cuota-total {
+  color: #667eea;
+  font-weight: 700;
+}
+
+.saldo-final {
+  color: #6c757d;
+}
+
+.estado {
+  font-weight: 600;
+}
+
+.pagado {
+  color: #28a745;
+  background: #d4edda;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.pendiente {
+  color: #856404;
+  background: #fff3cd;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.totales-row {
+  background: #667eea !important;
+  color: white !important;
+  font-weight: 700;
+}
+
+.totales-row td {
+  border-bottom: none !important;
+  padding: 1rem 0.5rem;
+}
+
+.total-interes {
+  color: #ffebee !important;
+}
+
+.total-capital {
+  color: #e8f5e8 !important;
+}
+
+.total-cuotas {
+  color: #FFD700 !important;
+  font-size: 1.1rem;
+}
+
+.tabla-footer {
+  padding: 1.5rem 2rem;
+  background: #f8f9fa;
+  border-radius: 0 0 15px 15px;
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.action-btn {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.action-btn:first-child {
+  background: #6c757d;
+  color: white;
+}
+
+.action-btn:first-child:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+}
+
+.print-btn {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.print-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.loading-container, .error-container {
+  padding: 3rem;
+  text-align: center;
+  color: #333;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-container h3 {
+  color: #dc3545;
+  margin-bottom: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .tabla-amortizacion-modal {
+    width: 95%;
+    margin: 1rem;
+  }
+  
+  .tabla-header {
+    padding: 1.5rem;
+  }
+  
+  .tabla-title h2 {
+    font-size: 1.5rem;
+  }
+  
+  .tabla-content {
+    padding: 1rem;
+  }
+  
+  .resumen-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .amortizacion-table {
+    font-size: 0.8rem;
+  }
+  
+  .amortizacion-table th,
+  .amortizacion-table td {
+    padding: 0.5rem 0.25rem;
+  }
+  
+  .tabla-footer {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  
+  .action-btn {
+    width: 100%;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .tabla-amortizacion-overlay {
+    position: static;
+    background: none;
+    backdrop-filter: none;
+  }
+  
+  .tabla-amortizacion-modal {
+    max-width: none;
+    width: 100%;
+    max-height: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  
+  .close-btn, .tabla-footer {
+    display: none;
+  }
+  
+  .tabla-header {
+    background: #667eea !important;
+    border-radius: 0;
+  }
+  
+  .amortizacion-table {
+    font-size: 0.7rem;
+  }
+  
+  .amortizacion-table th {
+    background: #667eea !important;
+    color: white !important;
+  }
+}

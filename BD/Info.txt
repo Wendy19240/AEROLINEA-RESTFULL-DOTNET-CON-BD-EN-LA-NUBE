@@ -1,0 +1,12 @@
+Características:
+Precios variados entre $90 y $140
+
+Fechas desde el 1 al 10 de junio de 2025
+
+Todas las combinaciones posibles entre Quito, Guayaquil y Cuenca
+
+Varios horarios en la mañana y tarde para pruebas más completas
+
+-----------------------------------------------------------------------------------------------------------------
+
+http://localhost:5000/FlightService.svc?wsdl
